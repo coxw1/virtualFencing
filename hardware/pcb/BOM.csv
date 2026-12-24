@@ -1,0 +1,46 @@
+Comment,Designator,Footprint,Quantity,Manufacturer,MPN,LCSC,UnitCostUSD,Assembly,Notes
+Microcontroller and Bluetooth Low Energy SoC,U1,AQFN-73 7x7mm,1,Nordic Semiconductor,nRF52840-QIAA-R,C190794,6.80,JLCPCB SMT,Discrete die chosen over Raytac MDBT50Q-1MV2 because the 15.5 x 10.5 mm module does not fit the 24 mm circular board with the Global Positioning System receiver
+Long Range Radio transceiver,U2,QFN-24 4x4mm,1,Semtech,SX1262IMLTRT,C191341,3.20,JLCPCB SMT,Australian 915 MHz Long Range Radio. Compact module options Wio-SX1262 and E22-900M22S are noted alternates but are too large for this outline
+Global Positioning System receiver,U3,LCC-18 9.7x10.1mm,1,u-blox,MAX-M10S-00B,C4153167,9.89,JLCPCB SMT,Ultra-low-power receiver. Quectel L76KB-A58 LCSC C2916234 is the alternate module
+Solar energy-harvesting charger,U4,VQFN-16 3x3mm,1,Texas Instruments,BQ25504RGTT,C157471,4.33,JLCPCB SMT,Charges the 3.6-4.2 V rechargeable coin cell from the ~25 mm dome solar panel. MCP73831T-2ACI/OT LCSC C424093 is the alternate if panel Voc is high
+Ideal-diode power multiplexer,U5,SOT-583-8,1,Texas Instruments,TPS2116DRLR,C3235557,0.18,JLCPCB SMT,MODE and PR1 tied low for highest-voltage selection between rechargeable and primary rails
+3.3 V buck-boost regulator,U6,WSON-10 2.5x2.5mm,1,Texas Instruments,TPS63031DSKR,C15516,0.48,JLCPCB SMT,Keeps radios and sensors inside 3.6 V limits when the rechargeable rail is at 4.2 V and still regulates from the 3.0 V primary cell
+16 MB SPI NOR flash,U7,WSON-8 6x5mm,1,Winbond,W25Q128JVPIQ,C190862,1.90,JLCPCB SMT,Onboard telemetry logging
+3-axis accelerometer,U8,LGA-16 3x3mm,1,STMicroelectronics,LIS3DHTR,C15134,1.40,JLCPCB SMT,Motion-gated Global Positioning System sleep
+Vibration motor switch,Q1,SOT-23,1,Alpha & Omega,AO3400A,C20917,0.03,JLCPCB SMT,Low-side switch for 8-10 mm shaftless coin motor
+Stimulation cue switch,Q2,SOT-23,1,Alpha & Omega,AO3400A,C20917,0.03,JLCPCB SMT,Optional low-voltage stimulation cue driver
+Motor flyback diode,D1,SOD-323,1,Diodes Incorporated,BAT54WS,,0.03,JLCPCB SMT,Across vibration motor supply; confirm LCSC code at order time
+Bluetooth Low Energy chip antenna,AE3,1206 chip antenna,1,Johanson Technology,2450AT18B100E,C2917717,0.45,JLCPCB SMT,2.4 GHz antenna; matching network is a starting point only
+Long Range Radio chip antenna,AE2,7.0x2.0mm chip antenna,1,Johanson Technology,0915AT43A0026E,C2895677,0.78,JLCPCB SMT,915 MHz antenna; impedance match and ground clearance require engineer sign-off
+Global Positioning System chip antenna,AE1,7.0x2.0mm chip antenna,1,Johanson Technology,1575AT43A0040001E,C17625601,0.49,JLCPCB SMT,1.575 GHz antenna; impedance match and ground clearance require engineer sign-off
+32 MHz crystal for microcontroller,Y1,2016 4-pin,1,NDK or equivalent,32.000 MHz 2016 crystal,,0.25,JLCPCB SMT,Confirm load capacitance and LCSC code against the chosen crystal
+32.768 kHz crystal,Y2,3215 2-pin,1,Epson,Q13FC13500004,C32346,0.35,JLCPCB SMT,Low-frequency clock for sleep timing
+32 MHz crystal for Long Range Radio,Y3,2016 4-pin,1,NDK or equivalent,32.000 MHz 2016 crystal,,0.25,JLCPCB SMT,SX1262 reference clock; confirm LCSC code at order time
+Solar boost inductor,L1,1008,1,Coilcraft or equivalent,22 uH shielded inductor,,0.12,JLCPCB SMT,BQ25504 boost inductor; confirm saturation current and LCSC code
+Buck-boost inductor,L2,0805,1,Coilcraft or equivalent,1.5 uH inductor,,0.10,JLCPCB SMT,TPS63031 inductor; confirm LCSC code
+Microcontroller DC-DC inductor,L3,0805,1,Murata or equivalent,10 uH inductor,,0.08,JLCPCB SMT,nRF52840 DCC/DCCH; confirm LCSC code
+Bluetooth Low Energy matching inductors,L4 L5,0402,2,Murata or equivalent,3.9 nH and 2.7 nH,,0.04,JLCPCB SMT,Starting values only
+Long Range Radio DC-DC inductor,L6,0805,1,Murata or equivalent,15 uH inductor,,0.10,JLCPCB SMT,SX1262 DCC_SW; confirm LCSC code
+Long Range Radio matching inductor,L7,0402,1,Murata or equivalent,6.8 nH,,0.04,JLCPCB SMT,Starting value only
+Long Range Radio receive inductor,L8,0402,1,Murata or equivalent,12 nH,,0.04,JLCPCB SMT,Starting value only
+Global Positioning System matching inductor,L9,0402,1,Murata or equivalent,6.8 nH,,0.04,JLCPCB SMT,Starting value only
+100 nF 0402 capacitors,C4 C9 C10 C11 C12 C13 C14 C15 C16 C17 C18 C20 C21 C22 C23 C25 C26 C27 C28 C29 C30 C31 C32 C33 C34 C35 C36 C37 C39 C40 C42 C43,0402,32,Samsung,CL05B104KO5NNNC,C1525,0.004,JLCPCB SMT,Decoupling and radio matching placeholders; matching capacitors must be retuned
+1 uF to 22 uF 0603 capacitors,C1 C2 C6 C7 C8 C19 C24 C38 C41,0603,9,Samsung,CL10A106KP8NNNC,C19702,0.02,JLCPCB SMT,Bulk decoupling; C19 is 4.7 uF on DEC4
+100 uF rechargeable-rail buffer,C3,1206,1,Samsung or equivalent,100 uF 6.3 V X5R,,0.18,JLCPCB SMT,Local reservoir on the rechargeable rail; confirm LCSC code
+220 uF system-rail buffer,C5,1206 polymer or tantalum,1,KEMET or equivalent,220 uF low-leakage polymer or tantalum,,0.35,JLCPCB SMT,Smooths Long Range Radio and Global Positioning System pulse loads; confirm height against the cap stack
+BQ25504 programming resistors,R1 R2 R3 R4 R5 R6 R7 R8 R9 R10 R11,0402,11,UNI-ROYAL or equivalent,0402 1 percent dividers,,0.002,JLCPCB SMT,Starting divider values for about 4.2 V; engineer must confirm against the BQ25504 calculator
+General 0402 resistors,R12 R13 R14 R15 R16 R17 R18 R19 R20 R21 R22 R23 R24 R25 R26 R27 R28 R29 R30 R31,0402,20,UNI-ROYAL,0402WGF1002TCE,C25744,0.002,JLCPCB SMT,Pull-ups pull-downs dividers and gate resistors; values are on the schematic
+Solar panel contact pads,TP1 TP2,1.6 mm pad,2,n/a,n/a,,0.00,PCB feature,Spring contacts to the ~25 mm dome solar panel in the back cap
+Rechargeable cell contact pads,TP3 TP4,1.6 mm pad,2,n/a,n/a,,0.00,PCB feature,Spring contacts to the 3.6-4.2 V rechargeable lithium coin cell
+Primary cell contact pads,TP5 TP6,1.6 mm pad,2,n/a,n/a,,0.00,PCB feature,Spring contacts to CR2450 or CR2477 primary cell
+Piezo contact pads,TP7 TP8,1.6 mm pad,2,n/a,n/a,,0.00,PCB feature,Passive miniature piezo buzzer
+Vibration motor contact pads,TP9 TP10 TP20,1.6 mm pad,3,n/a,n/a,,0.00,PCB feature,Motor high side on VSYS; low side switched by Q1
+Stimulation contact pads,TP11 TP12,1.6 mm pad,2,n/a,n/a,,0.00,PCB feature,Optional low-voltage stimulation cue
+Serial Wire Debug pads,TP13 TP14 TP15 TP16 TP17,1.6 mm pad,5,n/a,n/a,,0.00,PCB feature,SWDIO SWDCLK GND 3V3 RESET
+Near Field Communication pads,TP18 TP19,1.6 mm pad,2,n/a,n/a,,0.00,PCB feature,nRF52840 NFC pins for optional tap offload
+Dome solar panel,~25 mm,1,generic,~25 mm dome solar cell,,1.50,Consigned,Housed in the back cap; not a JLCPCB SMT part
+Rechargeable lithium coin cell,LIR2450 or equivalent,1,generic,3.6-4.2 V lithium coin cell,,1.80,Consigned,Housed in the back cap
+Primary lithium coin cell,CR2450 or CR2477,1,Panasonic or Murata,CR2450 / CR2477,,0.80,Consigned,Housed in the front cap
+Shaftless coin vibration motor,8-10 mm,1,generic,8-10 mm coin ERM,,0.60,Consigned,Wired to TP9 TP10 TP20
+Passive piezo buzzer,miniature,1,generic,passive piezo element,,0.40,Consigned,Wired to TP7 TP8
+Printed Circuit Board,24 mm circular 4-layer,1,JLCPCB,0.8 mm 4-layer,,8.00,JLCPCB PCB,Starter outline; final stackup and impedance coupon to be confirmed by the reviewing engineer
