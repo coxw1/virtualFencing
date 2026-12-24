@@ -45,6 +45,8 @@ The complete structured disclosure, including Mermaid diagrams of the hybrid pow
 
 **[Defensive Disclosure dated 24 December 2026](docs/DEFENSIVE_DISCLOSURE_2026-12-24.md)**
 
+The starter KiCad Printed Circuit Board (PCB) project, schematic, 24-millimetre circular board outline, and Bill of Materials (BOM) are in [`hardware/pcb/`](hardware/pcb/README.md).
+
 ## Public-domain notice
 
 The high-level mechanical, electrical, power-switching, and dual-ear coordination designs described in this repository are intentionally published into the public domain as defensive prior art as of 24 December 2026. Readers may use this publication as a dated public description of the Virtual Fencing Ear Tag system architecture disclosed herein.
