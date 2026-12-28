@@ -1,52 +1,28 @@
 // =============================================================================
 // assembly.scad
-// Dual-button ear tag assembly.
+// 4-part hollow-core donut-stud assembly.
 //
-// VIEW selects the drawing:
-//   "assembled"  both caps locked on the permanent centre stud
-//   "exploded"   caps, cells, Printed Circuit Board (PCB), solar panel,
-//                O-rings, and stud separated along the tag axis
+// VIEW:
+//   "assembled"  Parts 1-4 locked on the ear axis
+//   "exploded"   the same parts separated along the tag axis
+//   "front"      front / battery face
+//   "back"       back / solar face
 //   "both"       assembled view beside the exploded view
 //
-// Reference solids (cells, PCB, solar dome, O-rings) are visualisation aids
-// only. They are not exported as printable housing parts.
+// Reference solids are visualisation aids only.
 // =============================================================================
 
 HOUSING_ASSEMBLY = true;
 
 include <params.scad>
-include <stud.scad>
-include <front_cap.scad>
-include <back_solar_cap.scad>
+include <back_solar_module.scad>
+include <male_back_donut.scad>
+include <female_front_donut.scad>
+include <front_battery_module.scad>
 include <spanner_tool.scad>
 
 VIEW = "both";
-EXPLODE = 14.0;
-
-module primary_cell() {
-    color("Silver")
-        cylinder(h = PRIMARY_H, d = PRIMARY_D);
-}
-
-module recharge_cell() {
-    color("DimGray")
-        cylinder(h = RECHARGE_H, d = RECHARGE_D);
-}
-
-module pcb_disc() {
-    color("ForestGreen")
-        cylinder(h = PCB_T, d = PCB_D);
-}
-
-module solar_dome() {
-    color("MidnightBlue")
-        union() {
-            cylinder(h = 0.45, d = SOLAR_D);
-            translate([0, 0, 0.45])
-                scale([1, 1, SOLAR_DOME_H / (SOLAR_D / 2)])
-                    sphere(d = SOLAR_D);
-        }
-}
+EXPLODE = 28.0;
 
 module oring_visual() {
     color("Black")
@@ -55,70 +31,61 @@ module oring_visual() {
                 circle(d = ORING_CS);
 }
 
-module assembled_tag() {
-    half_span = EAR_SPAN / 2;
-    front_flange_outer = -(half_span + FLANGE_T);
-    back_flange_outer  =  (half_span + FLANGE_T);
+module solar_dome() {
+    color("MidnightBlue")
+        union() {
+            cylinder(h = 0.40, d = SOLAR_D);
+            translate([0, 0, 0.40])
+                scale([1, 1, SOLAR_DOME_H / (SOLAR_D / 2)])
+                    sphere(d = SOLAR_D);
+        }
+}
 
+module placed_parts(explode = 0) {
+    half = EAR_SPAN / 2;
+
+    // Part 2, male back donut. Ear face toward the ear, cup toward +Z.
     color("Gainsboro")
-        stud();
+        translate([0, 0, half + explode * 0.35])
+            male_back_donut();
 
-    // Front cap: rotate so the inner mating face points toward +Z / the stud,
-    // then lift it until that face seats on the front flange.
-    color("Goldenrod")
-        translate([0, 0, front_flange_outer + FRONT_CAP_H - 0.05])
-            rotate([180, 0, 0])
-                front_cap();
-
-    // Back cap: rotate so the inner mating face points toward -Z / the stud.
+    // Part 1, back solar module, nested in the Part 2 cup.
+    // Mirror in Z so the solar face points +Z and the pentagon stays aligned.
     color("DimGray")
-        translate([0, 0, back_flange_outer + BACK_CAP_H + 0.05])
-            rotate([180, 0, 0])
-                back_solar_cap();
+        translate([0, 0, half + DONUT_FLOOR_T + PART1_H + explode * 1.55])
+            mirror([0, 0, 1])
+                back_solar_module();
+
+    translate([0, 0, half + DONUT_FLOOR_T + explode * 1.15])
+        oring_visual();
+
+    translate([0, 0, half + DONUT_FLOOR_T + PART1_H + explode * 1.95])
+        solar_dome();
+
+    // Part 3, female front donut. Built cup-up, then mirrored so the cup
+    // opens toward -Z and the socket pentagon stays aligned with Part 2.
+    color("Gainsboro")
+        translate([0, 0, -half - explode * 0.35])
+            mirror([0, 0, 1])
+                female_front_donut();
+
+    // Part 4, front battery module, nested in the Part 3 cup.
+    color("DimGray")
+        translate([0, 0, -half - DONUT_FLOOR_T - PART4_H - explode * 1.55])
+            front_battery_module();
+
+    translate([0, 0, -half - DONUT_FLOOR_T - explode * 1.15])
+        oring_visual();
+}
+
+module assembled_tag() {
+    placed_parts(0);
 }
 
 module exploded_tag() {
-    half_span = EAR_SPAN / 2;
-    front_flange_outer = -(half_span + FLANGE_T);
-    back_flange_outer  =  (half_span + FLANGE_T);
-
-    color("Gainsboro")
-        stud();
-
-    // Front O-ring, primary cell, and front cap.
-    translate([0, 0, front_flange_outer - EXPLODE * 0.35])
-        oring_visual();
-
-    translate([0, 0, front_flange_outer - EXPLODE * 1.15 - PRIMARY_H])
-        primary_cell();
-
-    color("Goldenrod")
-        translate([0, 0, front_flange_outer - EXPLODE * 1.85 + FRONT_CAP_H])
-            rotate([180, 0, 0])
-                front_cap();
-
-    // Back O-ring, rechargeable cell, Printed Circuit Board (PCB),
-    // solar dome, and back cap.
-    translate([0, 0, back_flange_outer + EXPLODE * 0.35])
-        oring_visual();
-
-    translate([0, 0, back_flange_outer + EXPLODE * 0.85])
-        recharge_cell();
-
-    translate([0, 0, back_flange_outer + EXPLODE * 1.25])
-        pcb_disc();
-
-    translate([0, 0, back_flange_outer + EXPLODE * 1.70])
-        solar_dome();
-
-    // Keep the solar face upward in the exploded drawing so the pocket reads clearly.
-    color("DimGray")
-        translate([0, 0, back_flange_outer + EXPLODE * 2.35])
-            back_solar_cap();
-
-    // Service tool, parked beside the exploded stack.
+    placed_parts(EXPLODE);
     color("SteelBlue")
-        translate([TAG_OD + 16, 0, 0])
+        translate([DONUT_OD + 14, 0, 0])
             rotate([90, 0, 90])
                 spanner_tool();
 }
@@ -127,9 +94,15 @@ if (VIEW == "assembled") {
     assembled_tag();
 } else if (VIEW == "exploded") {
     exploded_tag();
+} else if (VIEW == "front") {
+    // Battery face toward -Z; camera looks from the front.
+    assembled_tag();
+} else if (VIEW == "back") {
+    // Solar face toward +Z; camera looks from the back.
+    assembled_tag();
 } else {
-    translate([-TAG_OD - 8, 0, 0])
+    translate([-DONUT_OD - 8, 0, 0])
         assembled_tag();
-    translate([ TAG_OD + 10, 0, 0])
+    translate([ DONUT_OD + 12, 0, 0])
         exploded_tag();
 }
