@@ -4,6 +4,10 @@
 **Publication date:** 24 December 2026  
 **Document type:** Public defensive disclosure (prior-art publication)
 
+The latest round virtual fencing ear tag has a charcoal cap inside a wider yellow stud rim. The image shows that tag worn in both ears by a cow, a sheep, and a goat.
+
+![Round virtual fencing ear tag with a charcoal cap inside a wider yellow stud rim, worn in both ears by a cow, a sheep, and a goat](docs/images/ear-tag-cow-sheep-goat-concept.jpg)
+
 This repository publishes the high-level mechanical, electrical, power-switching, and dual-ear coordination designs of Warwick Cox's Virtual Fencing Ear Tag system. The designs described here are intentionally published into the public domain as defensive prior art as of 24 December 2026.
 
 The publication covers hardware architecture, mechanical serviceability, hybrid power, paired left-ear and right-ear operation, onboard sensing, and farm radio topology. It does not include proprietary firmware source code or detailed manufacturing Computer-Aided Design (CAD) tolerances.
